@@ -1,0 +1,28 @@
+name: Propose a professional task
+description: Suggest a decision and a deliverable from a job you know.
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: Use a synthetic example. Keep personal information, private documents and unpublished answers out of this public issue.
+  - type: input
+    id: occupation
+    attributes:
+      label: Occupation
+      description: Include an occupation code if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: brief
+    attributes:
+      label: What does your colleague need to deliver?
+      description: Describe the decision, the starting materials and one constraint.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How would you check the result?
+      description: Give a realistic mistake and a way to spot it. Leave out the answer key.
+    validations:
+      required: true

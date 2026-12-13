@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070919">
+<title>Agent Exams — AI agents at work</title>
+<meta name="description" content="Explore professional tasks for AI agents. Work from source files, test decisions and inspect the results, one requirement at a time.">
+<link rel="canonical" href="https://agentexams.org/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent Exams">
+<meta property="og:title" content="Can an AI agent do the job?">
+<meta property="og:description" content="Open a professional task, try the work and check the result.">
+<meta property="og:image" content="https://agentexams.org/assets/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://agentexams.org/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/DM-Sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@@css@@</style>
+</head>
+<body id="home">
+<a href="#examples" class="skip">Skip to tasks</a>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home"><img src="assets/mark.svg" alt="">Agent Exams</a>
+    <div class="navlinks"><a href="#examples">Tasks</a><a href="#method">Method</a><a href="#contribute">Contribute</a></div>
+    <a class="git" href="https://github.com/AgentExams" rel="noopener noreferrer" target="_blank">GitHub <span>↗</span></a>
+    <button id="open" aria-expanded="false" aria-label="Menu" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18M3 16h18"/></svg></button>
+    <div id="menu" hidden><a href="#examples">Tasks</a><a href="#method">Method</a><a href="#contribute">Contribute</a></div>
+  </nav>
+</header>
+<main>
+ <section class="hero wrap" aria-labelledby="intro">
+   <div class="copy">
+     <p class="eyebrow"><span class="pin"></span> Professional benchmarks</p>
+     <h1 id="intro">Can an AI agent<br><em>do the job?</em></h1>
+     <p class="lead">We test AI agents on professional tasks. Give them a brief and the working files, then check what they deliver.</p>
+     <div class="actions"><a class="solid" href="#examples">Explore tasks <span>↓</span></a><a class="text" href="#method">How it works <span>↘</span></a></div>
+   </div>
+   <div class="hero-demo">
+    <section class="demo" aria-labelledby="order-title">
+     <div class="demo-top"><span class="label">Purchasing manager</span><button id="info" aria-label="Inspect order calculations" title="Inspect calculations">View math ↗</button></div>
+     <h2 id="order-title">Which order would you accept?</h2>
+     <p>Buy at least 280 labels by day 5 at the lowest cost.</p>
+     <div id="order-tabs" aria-label="Choose a purchase order" role="group"></div>
+     <div id="measures"></div>
+     <div class="answer" aria-live="polite"><strong id="outcome"></strong><span id="why"></span></div>
+    </section>
+   </div>
+ </section>
+ <section class="totals wrap" aria-label="Professionals’ Last Exam practice collection">
+   <a href="fieldbook.html"><strong>94</strong><span>Practice tasks ↗</span></a>
+   <a href="practice.html#cases"><strong>22</strong><span>Interactive workshops ↗</span></a>
+   <a href="workbooks.html"><strong>72</strong><span>Editable worksheets ↗</span></a>
+   <a href="practice.html#explorer"><strong>830</strong><span>Occupations indexed ↗</span></a>
+ </section>
+ <section class="wrap part" id="examples">
+   <p class="eyebrow"><i class="shape star"></i> Professionals’ Last Exam</p>
+   <div class="heading"><div><h2>Try a task.</h2><p>Choose a role and work from the same files an agent would receive.</p></div>
+   <a class="outline" href="fieldbook.html">All 94 briefs <span>↗</span></a></div>
+   <div class="filters"><div id="tabs" role="group" aria-label="Task categories"></div><label><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input type="search" id="find" autocomplete="off" placeholder="Search workshops" aria-label="Search workshops"></label></div>
+   <div id="grid"></div>
+   <p id="no-results" hidden>Try another job title or <button id="reset">clear filters</button>.</p>
+   <div class="more"><span id="shown" aria-live="polite"></span><button id="expand" class="outline">Show all workshops ↓</button></div>
+   <noscript><p><a href="practice.html">Open the 22 workshop collection</a></p></noscript>
+ </section>
+ <section class="wrap part" id="method">
+   <p class="eyebrow"><i class="shape tri"></i> Method</p>
+   <h2>What counts as a pass?</h2>
+   <div class="method-grid">
+     <article><span>01</span><h3>A specific assignment</h3><p>Start with a job, a decision and a set of files. In procurement, a supplier quote has a pack size, a price and a delivery date.</p><a href="assets/quotes.csv" download>Download the quotes ↓</a></article>
+     <article><span>02</span><h3>A usable deliverable</h3><p>Ask for the order a buyer could place. A cheaper plan that arrives after the deadline cannot satisfy the request.</p><a href="practice.html#/case/split-order">Try the order builder ↗</a></article>
+     <article><span>03</span><h3>Checks you can repeat</h3><p>Recalculate the quantities, costs and arrival dates. An order can list its suppliers in a different sequence and still pass every check.</p><button id="explain">Inspect the arithmetic ↗</button></article>
+   </div>
+   <p class="scope">The public collection uses synthetic materials and includes worked answers. It is for practice and review. Independent professional approval is tracked separately.</p>
+ </section>
+ <section class="wrap part" id="contribute">
+  <div class="contribute">
+   <div><p class="eyebrow"><i class="shape hex"></i> Contribute</p><h2>What takes judgment<br>in <em>your work?</em></h2></div>
+   <div><p>Bring one task you would trust a colleague to handle. Describe the inputs, what you expect back and a mistake that would make you return it.</p>
+   <div class="actions"><a href="case-template.md" class="solid" download>Get the template ↓</a><a href="https://discord.gg/zmRmuxaEAq" class="text" target="_blank" rel="noopener noreferrer">Join PLE Discord ↗</a></div>
+   <small>Use invented or cleared material. Keep private files out of public channels.</small></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a class="brand" href="#home"><img src="assets/mark.svg" alt="">Agent Exams</a><span>Professional tasks for AI agents</span><a href="https://github.com/AgentExams">GitHub ↗</a><a href="practice.html">Occupation map ↗</a></footer>
+<dialog id="math" aria-labelledby="math-heading">
+ <div class="dialog-top"><p class="label">Order details</p><form method="dialog"><button aria-label="Close" autofocus>×</button></form></div>
+ <h2 id="math-heading">Check the order</h2>
+ <div id="details"></div>
+ <div class="actions"><a href="assets/quotes.csv" download>Supplier quotes ↓</a><a href="assets/orders.csv" download>Order lines ↓</a></div>
+</dialog>
+<script id="orders" type="application/json">@@orders@@</script>
+<script id="catalog" type="application/json">@@catalog@@</script>
+<script>@@js@@</script>
+</body>
+</html>

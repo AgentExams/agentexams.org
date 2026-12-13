@@ -1,0 +1,5 @@
+vendor,labels_per_pack,usd_per_pack,pack_limit,freight_usd,rebate_threshold_packs,rebate_usd,arrival_day
+A,16,125,10,65,8,95,3
+B,18,143,9,10,8,120,4
+C,20,141,8,80,8,50,5
+D,24,133,7,25,2,260,7

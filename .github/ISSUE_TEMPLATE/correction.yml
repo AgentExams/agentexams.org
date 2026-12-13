@@ -1,0 +1,24 @@
+name: Report a correction
+description: Show where a task, figure or interaction goes wrong.
+title: "[Correction] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page or exercise ID
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened?
+      description: Include the steps to reproduce the issue with public sample data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen?
+      description: For a data correction, include the source, unit and reporting period.
+    validations:
+      required: true
