@@ -1,6 +1,6 @@
 # Agent Exams
 
-This repository powers the Agent Exams organization website, `agentexams.org`. It introduces our projects and hosts an offline practice collection. **Professionals’ Last Exam (PLE)** is the occupational benchmark project. Its dedicated site is `pro-last-exam.com`.
+This repository powers the Agent Exams organization website, [agentexams.org](https://agentexams.org/). It introduces our projects and hosts an offline practice collection. **Professionals’ Last Exam (PLE)** is the occupational benchmark project. Its dedicated site is [pro-last-exam.com](https://pro-last-exam.com/).
 
 **Can an AI agent do the job?** We build practice tasks that professionals can check using the same files and constraints they work with.
 

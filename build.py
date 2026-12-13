@@ -73,7 +73,7 @@ def assemble():
     files={'index.html':index.encode(),'case-template.md':(STATIC/'case-template.md').read_bytes(),
            'robots.txt':f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n'.encode(),
            '404.html':b'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agent Exams / Page missing</title><body style="background:#060818;color:white;margin:12vh 6vw;font:18px system-ui"><h1>We could not find that page.</h1><a style="color:#7cf5ec" href="/">Return to Agent Exams</a></body></html>',
-           '_headers':b'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  X-Frame-Options: SAMEORIGIN\n'}
+           '_headers':b'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Cache-Control: public, no-transform, max-age=0, must-revalidate\n  X-Frame-Options: SAMEORIGIN\n'}
     for f in ['mark.svg','DM-Sans.woff2','DM-SANS-OFL.txt','share.png']:
         if (STATIC/f).is_file():files['assets/'+f]=(STATIC/f).read_bytes()
     for k in ['quotes.csv','orders.csv']:files['assets/'+k]=(SRC/k).read_bytes()

@@ -139,3 +139,5 @@ th:first-child,td:first-child{text-align:left}dialog .actions{margin-top:18px;ga
 .readout{width:88px}.readout small{white-space:nowrap}
 @media(max-width:680px){.readout{width:74px}.demo{padding:17px}.demo-top .label{font-size:10.5px}.measure svg{width:29px}#measures{gap:16px}}
 @media(max-width:370px){h1{font-size:clamp(38px,13vw,45px)}.readout{width:70px}.readout small{font-size:11px}}
+
+.project-link{display:inline-block;color:#61e9de;font-weight:550;text-decoration:underline;text-decoration-color:#286a75;text-underline-offset:4px}.project-link:hover{color:white}
