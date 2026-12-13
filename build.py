@@ -63,6 +63,33 @@ def catalog():
     return out
 
 
+
+def themed(html, name):
+    """Add a synchronous preference reader and one consistent accessible switch."""
+    def source(filename):
+        return (SRC / filename).read_text(encoding='utf-8')
+    require(html.count('@@appearance@@') == 1, name + ' has no appearance control')
+    html = html.replace('@@appearance@@',source('appearance.html'))
+    if 'name="theme-color"' not in html:
+        html = html.replace('</head>', '<meta name="theme-color" content="#f9faff"></head>', 1)
+    script = source('appearance.js')
+    require('</script' not in script.lower(), 'Invalid preference script')
+    first_style = html.index('<style')
+    html = html[:first_style] + '<script>' + script + '</script>' + html[first_style:]
+    colors = source('appearance.css')
+    stylesheet = name + '-theme.css'
+    if (SRC / stylesheet).is_file():
+        colors += '\n' + source(stylesheet)
+    html = html.replace('</head>', '<style>' + colors + '</style></head>', 1)
+    extra = name + '-theme.js'
+    if (SRC / extra).is_file():
+        body, end = html.rsplit('</body>', 1)
+        script = source(extra)
+        require('</script' not in script.lower(), 'Invalid theme script for ' + name)
+        html = body + '<script>' + script + '</script></body>' + end
+    return html.encode('utf-8')
+
+
 def assemble():
     index=(SRC/'index.html').read_text()
     tokens={'js':(SRC/'main.js').read_text(),'css':(SRC/'main.css').read_text(),'orders':encode(orders()),'catalog':encode(catalog())}
@@ -70,9 +97,9 @@ def assemble():
         token='@@'+k+'@@'
         require(index.count(token)==1,token)
         index=index.replace(token,value)
-    files={'index.html':index.encode(),'case-template.md':(STATIC/'case-template.md').read_bytes(),
+    files={'index.html':themed(index,'home'),'case-template.md':(STATIC/'case-template.md').read_bytes(),
            'robots.txt':f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n'.encode(),
-           '404.html':b'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Agent Exams / Page missing</title><body style="background:#060818;color:white;margin:12vh 6vw;font:18px system-ui"><h1>We could not find that page.</h1><a style="color:#7cf5ec" href="/">Return to Agent Exams</a></body></html>',
+           '404.html':themed((SRC/'404.html').read_text(encoding='utf-8'),'404'),
            '_headers':b'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Cache-Control: public, no-transform, max-age=0, must-revalidate\n  X-Frame-Options: SAMEORIGIN\n'}
     for f in ['mark.svg','DM-Sans.woff2','DM-SANS-OFL.txt','share.png']:
         if (STATIC/f).is_file():files['assets/'+f]=(STATIC/f).read_bytes()
@@ -80,10 +107,10 @@ def assemble():
     for app in ['practice','fieldbook','workbooks']:
         raw=(SRC/(app+'.html')).read_text()
         require(raw.count('<body>')==1,'Unrecognized subpage '+app)
-        link='<a class="ae-home" href="index.html#examples" style="display:block;padding:10px 4.5%;font:600 14px system-ui;color:#f5fbff;background:#070919;text-decoration:none">← Agent Exams</a>'
+        link='<div class="ae-bar"><a class="ae-home" href="index.html#examples">← Agent Exams</a>@@appearance@@</div>'
         line='<link rel="canonical" href="'+SITE+'/'+app+'.html"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">'
         raw=raw.replace('<body>','<body>'+link,1).replace('</head>',line+'</head>',1)
-        files[app+'.html']=raw.encode()
+        files[app+'.html']=themed(raw,app)
     files['sitemap.xml']=('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
           ''.join('<url><loc>'+SITE+'/'+name+'</loc></url>\n' for name in ['','practice.html','fieldbook.html','workbooks.html'])+'</urlset>\n').encode()
     return files

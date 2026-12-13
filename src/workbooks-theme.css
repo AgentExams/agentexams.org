@@ -1,0 +1,98 @@
+/* The assignments and their downloadable originals have distinct presentation layers. */
+@media screen {
+  html[data-ae-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f3f5fd;
+    --bg: #080c1b;
+    --muted: #afbed3;
+    --line: #2b364e;
+    --dark: #112b3a;
+    --wb-panel: #10182b;
+    --wb-active: #153845;
+    --wb-mint: #69e5d4;
+    --wb-edge: #415571;
+    --wb-sheet: #11192a;
+    background: var(--bg);
+  }
+  html[data-ae-theme="dark"] :where(main, header, footer) ::selection {
+    color: #fff;
+    background: #23645e;
+  }
+  html[data-ae-theme="dark"] #search {
+    color: var(--ink);
+    background: #141f34;
+    border-color: var(--wb-edge);
+  }
+  html[data-ae-theme="dark"] #search:focus {
+    background: #192740;
+    border-color: var(--wb-mint);
+  }
+  html[data-ae-theme="dark"] #search::placeholder { opacity: 1; color: #a9bad1; }
+  html[data-ae-theme="dark"] main {
+    background: var(--wb-panel);
+    border-color: #33435e;
+    box-shadow: inset 0 1px #ffffff07, 0 25px 55px -28px #0009;
+  }
+  html[data-ae-theme="dark"] aside { background: #0e1629; }
+  html[data-ae-theme="dark"] .strip {
+    border-bottom: 1px solid var(--line);
+    background: #172239;
+    color: #c5d5ea;
+  }
+  html[data-ae-theme="dark"] #rows { scrollbar-color: #46607b transparent; }
+  html[data-ae-theme="dark"] #rows button:hover { background: #18273e; }
+  html[data-ae-theme="dark"] #rows button[aria-current="true"] {
+    background: linear-gradient(90deg, var(--wb-active), #132e40);
+    color: #f3fffd;
+    border-bottom-color: #315465;
+    box-shadow: inset 4px 0 var(--wb-mint);
+  }
+  html[data-ae-theme="dark"] #rows button[aria-current="true"] small { color: #bde2e0; }
+  html[data-ae-theme="dark"] #reset { color: var(--wb-mint); }
+  html[data-ae-theme="dark"] #reset:hover { color: #c6fff1; background: #284559; }
+  html[data-ae-theme="dark"] #heading {
+    color: var(--ink);
+    border-bottom: 1px solid #36506a;
+    background:
+      radial-gradient(ellipse at 100% 0, #41457361, transparent 65%),
+      linear-gradient(125deg, #12353e, #13283e 83%);
+  }
+  html[data-ae-theme="dark"] #role { color: #bce6df; }
+  html[data-ae-theme="dark"] .actions button {
+    background: #0b172661;
+    border-color: #688598;
+    color: #eaf3fc;
+  }
+  html[data-ae-theme="dark"] .actions button:hover {
+    background: #294758;
+    border-color: #8ed7d0;
+    color: #fff;
+  }
+  html[data-ae-theme="dark"] .actions button[data-mode="xlsx"] {
+    background: var(--wb-mint);
+    border-color: var(--wb-mint);
+    color: #07272b;
+  }
+  html[data-ae-theme="dark"] .actions button[data-mode="xlsx"]:hover {
+    background: #a1f6e8;
+    border-color: #a1f6e8;
+  }
+  html[data-ae-theme="dark"] :where(main, header) :focus-visible {
+    outline-color: #ffcb7e;
+  }
+  html[data-ae-theme="dark"] .actions button:focus-visible {
+    outline-offset: 3px;
+  }
+  html[data-ae-theme="dark"] #view iframe { background: var(--wb-sheet); }
+}
+@media screen and (max-width: 770px) {
+  html[data-ae-theme="dark"] #view { height: 95dvh; }
+  html[data-ae-theme="dark"] #heading { padding: 19px 16px; }
+  html[data-ae-theme="dark"] #title { overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 380px) {
+  html[data-ae-theme="dark"] .actions button { padding: 10px 8px; }
+}
+@media print {
+  html[data-ae-theme] { color-scheme: light !important; }
+}

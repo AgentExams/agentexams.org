@@ -1,0 +1,181 @@
+/* The printed fieldbook uses its original palette, including in dark mode. */
+@media screen {
+  html[data-ae-theme="dark"] {
+    color-scheme: dark;
+    --paper: #080c1b;
+    --ink: #f3f5fd;
+    --muted: #afbcd0;
+    --line: #2b364e;
+    --accent: #69e5d4;
+    --blue: #111e33;
+    --gold: #ffcb7e;
+    --light: #14313f;
+    --rust: #ffae94;
+    --fb-panel: #10182b;
+    --fb-inset: #0a1222;
+    --fb-control: #151f35;
+    --fb-edge: #40516d;
+    --fb-on-accent: #07272b;
+    --fb-violet: #cdbeff;
+    background: var(--paper);
+  }
+  /* The fieldbook body already supplies the horizontal page inset. */
+  html[data-ae-theme] body > .ae-bar { padding-inline: 0; background: transparent; }
+  html[data-ae-theme="dark"] body > :where(header, main, dialog, nav:not(.ae-bar), footer) {
+    scrollbar-color: #445672 transparent;
+    scrollbar-width: thin;
+  }
+  html[data-ae-theme="dark"] :where(header, main, dialog, nav:not(.ae-bar), footer) ::selection {
+    color: #fff;
+    background: #23645e;
+  }
+  html[data-ae-theme="dark"] .skip:focus {
+    background: var(--fb-control);
+    box-shadow: 0 6px 28px #02061288;
+  }
+  html[data-ae-theme="dark"] nav:not(.ae-bar) i { color: #8092af; }
+  html[data-ae-theme="dark"] nav:not(.ae-bar) b svg path:first-child { fill: var(--accent); }
+  html[data-ae-theme="dark"] nav:not(.ae-bar) b svg path + path { stroke: #102337; }
+  html[data-ae-theme="dark"] .kicker { color: var(--fb-violet); }
+  html[data-ae-theme="dark"] .chart {
+    background:
+      radial-gradient(ellipse at 98% 0%, #47417c44, transparent 66%),
+      linear-gradient(135deg, #102c37, #111c32 88%);
+    box-shadow: inset 0 0 0 1px #33495c, 0 15px 36px -20px #020613b0;
+    color: var(--ink);
+  }
+  html[data-ae-theme="dark"] .chart :is(.legend, p, .band span:last-child) { color: #c1cfe0; }
+  html[data-ae-theme="dark"] .chart-title button {
+    border-color: #62748e;
+    color: #e4edfa;
+  }
+  html[data-ae-theme="dark"] .chart-title button:hover:not(:disabled) {
+    background: #244152;
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  html[data-ae-theme="dark"] .band {
+    color: #f1f6ff;
+    border-color: #b1cada32;
+  }
+  html[data-ae-theme="dark"] .chart .band:hover:not(:disabled) { background: #1e384b; }
+  html[data-ae-theme="dark"] .chart .band[aria-pressed="true"] {
+    background: #214654;
+    border-color: #4b918f;
+    box-shadow: -5px 0 #214654, -8px 0 var(--accent), 5px 0 #214654;
+  }
+  html[data-ae-theme="dark"] .band[aria-pressed="true"] > span:first-child {
+    color: #b8fff2;
+    font-weight: 720;
+  }
+  html[data-ae-theme="dark"] .legend i + i,
+  html[data-ae-theme="dark"] .strip i.free { background: #62879a; }
+  html[data-ae-theme="dark"] :where(main, dialog) :is(select, input, button:not(:where(.row, .text, #clear, #csv))) {
+    color: var(--ink);
+    background: var(--fb-control);
+    border-color: var(--fb-edge);
+  }
+  html[data-ae-theme="dark"] :where(main, dialog) :is(input, select):focus {
+    background-color: #192740;
+    border-color: var(--accent);
+  }
+  html[data-ae-theme="dark"] :where(main, dialog) input::placeholder {
+    color: #9eafc6;
+    opacity: 1;
+  }
+  html[data-ae-theme="dark"] .search select option { color: var(--ink); background: var(--fb-panel); }
+  html[data-ae-theme="dark"] :where(main, dialog) :is(select:hover, button:hover:not(:disabled, .row)) {
+    background: #1b3445;
+    color: #f3fffd;
+    border-color: #67bdba;
+  }
+  html[data-ae-theme="dark"] :where(main, dialog) button[aria-pressed="true"]:not(.row) {
+    border-color: #64bcb7;
+    background: #143940;
+    color: #a5f9e7;
+  }
+  html[data-ae-theme="dark"] :is(main, dialog) button.primary,
+  html[data-ae-theme="dark"] button#show-list {
+    background: var(--accent);
+    color: var(--fb-on-accent);
+    border-color: transparent;
+  }
+  html[data-ae-theme="dark"] :is(main, dialog) button.primary:hover:not(:disabled),
+  html[data-ae-theme="dark"] button#show-list:hover {
+    background: #a1f6e8;
+    border-color: transparent;
+    color: #04242a;
+  }
+  html[data-ae-theme="dark"] button#show-list span {
+    color: var(--gold);
+    background: #112e37;
+  }
+  html[data-ae-theme="dark"] :where(main, dialog) :focus-visible,
+  html[data-ae-theme="dark"] .band:focus-visible,
+  html[data-ae-theme="dark"] #all-pay:focus-visible,
+  html[data-ae-theme="dark"] #show-list:focus-visible {
+    outline-color: var(--gold);
+  }
+  html[data-ae-theme="dark"] :is(article, dialog) {
+    color: var(--ink);
+    background: var(--fb-panel);
+    box-shadow: inset 0 1px #ffffff07, 0 18px 45px -27px #0009;
+  }
+  html[data-ae-theme="dark"] .row:hover:not(:disabled) {
+    color: var(--ink);
+    background: #121f34;
+    border-bottom-color: #40546e;
+  }
+  html[data-ae-theme="dark"] .row[aria-current="true"] {
+    background: linear-gradient(90deg, #153845, #132d3e);
+    border-bottom-color: #315465;
+  }
+  html[data-ae-theme="dark"] .row[aria-current="true"] small { color: #c2d6e4; }
+  html[data-ae-theme="dark"] article .rate b { color: var(--gold); }
+  html[data-ae-theme="dark"] article .case > p:not(.note),
+  html[data-ae-theme="dark"] article :is(details, .tip) { color: #dae3f2; }
+  html[data-ae-theme="dark"] .sources {
+    background: var(--fb-inset);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html[data-ae-theme="dark"] .sources tr:first-child { color: var(--fb-violet); }
+  html[data-ae-theme="dark"] .sources tr:nth-child(even) { background: #121d31; }
+  html[data-ae-theme="dark"] .sources td { padding-inline-start: 6px; }
+  html[data-ae-theme="dark"] article .tip { background: #20223a; }
+  html[data-ae-theme="dark"] article .tip b { color: var(--gold); }
+  html[data-ae-theme="dark"] article .wrong input {
+    color: #ffeae4;
+    background: #321f2b;
+    border-color: #ee8b74;
+  }
+  html[data-ae-theme="dark"] article .right input {
+    color: #c7fff2;
+    background: #103136;
+    border-color: #50b8aa;
+  }
+  html[data-ae-theme="dark"] #solution pre {
+    margin-inline: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--fb-inset);
+    color: #c0f6eb;
+  }
+  html[data-ae-theme="dark"] #solution li::marker { color: var(--fb-violet); }
+  html[data-ae-theme="dark"] #job summary:hover,
+  html[data-ae-theme="dark"] footer a:hover,
+  html[data-ae-theme="dark"] .start:hover { color: #b3fff1; }
+  html[data-ae-theme="dark"] #list::backdrop {
+    background: #030617b8;
+    backdrop-filter: blur(5px);
+  }
+  html[data-ae-theme="dark"] #list { border-color: #445578; box-shadow: 0 25px 90px #000a; }
+  html[data-ae-theme="dark"] #notice {
+    background: #e0f8f4;
+    color: #082e30;
+    box-shadow: 0 8px 33px #0007;
+  }
+}
+@media print {
+  html[data-ae-theme] { color-scheme: light !important; }
+}

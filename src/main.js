@@ -65,7 +65,7 @@
    const displayed=extended?filtered:filtered.slice(0,6);
    $('grid').innerHTML=displayed.map(t=>{
      const colors=[['#56efd9','#17c8c126'],['#cea6ff','#a47fff27'],['#ffc588','#ff966423'],['#90c3ff','#63a5fc29']][t.color];
-     return '<a class="task" style="--tone:'+colors[0]+';--glow:'+colors[1]+'" href="practice.html#/case/'+t.id+'">'+
+     return '<a class="task" data-palette="'+t.color+'" style="--dark-tone:'+colors[0]+';--glow:'+colors[1]+'" href="practice.html#/case/'+t.id+'">'+
        '<span class="task-head"><b>'+escape(t.role)+'</b><i aria-hidden="true">↗</i></span>'+
        '<div class="glyph"><svg viewBox="0 0 110 82" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+t.art+'</svg></div>'+
        '<h3>'+escape(t.title)+'</h3><span class="task-foot"><span>'+escape(t.category)+'</span><span>'+escape(t.code)+'</span></span></a>';

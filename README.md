@@ -33,6 +33,12 @@ Open [the local site](http://127.0.0.1:8080/) and compare the three orders. For 
 
 The homepage lives in `src/index.html`, `src/main.css` and `src/main.js`. The three self-contained practice applications in `src/` are edition snapshots. The builder checks the supplier arithmetic and catalog before packaging the site. It adds navigation, metadata and the [submission template](static/case-template.md).
 
+## Appearance
+
+Choose the display, sun or moon in the header to follow the system, use a light theme or use a dark theme. The choice stays in the browser. It applies to the homepage, practice tools, fieldbook, worksheet previews and missing-page view. Changing the theme leaves downloaded materials unchanged.
+
+For optional browser testing, use Node with Playwright Core, Chrome and matching Firefox and WebKit builds. Run `node tests/appearance.cjs` after building. The test uses a temporary local server and blocks outside requests.
+
 ## Contribute
 
 What would make you send a deliverable back to a colleague? Start with a decision, the files a colleague receives and one check that would catch the mistake.
