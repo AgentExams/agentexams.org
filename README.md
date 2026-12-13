@@ -1,5 +1,7 @@
 # Agent Exams
 
+This repository powers the Agent Exams organization website, `agentexams.org`. It introduces our projects and hosts an offline practice collection. **Professionals’ Last Exam (PLE)** is the occupational benchmark project. Its dedicated site is `pro-last-exam.com`.
+
 **Can an AI agent do the job?** We build practice tasks that professionals can check using the same files and constraints they work with.
 
 A buyer needs 280 labels by day five. Two orders cost $2,101 each. One gets 284 labels there on time. The other orders 318, but only 246 will arrive by the deadline. Can you spot the difference in the [supplier quotes](src/quotes.csv) and [orders](src/orders.csv)?
@@ -8,13 +10,13 @@ A buyer needs 280 labels by day five. Two orders cost $2,101 each. One gets 284 
 
 Extract the ZIP, keep the files together and open `index.html` in your browser.
 
-## Explore the collection
+## Explore Professionals’ Last Exam
 
 - **22 interactive workshops** cover tasks such as comparing bids, scheduling rooms and reconciling records.
 - **72 worksheet exercises** include printable briefs, XLSX workbooks and matching CSV files.
 - **830 occupations** provide a map for finding the next task to write.
 
-The 94 exercises use synthetic scenarios. They include worked examples for practice. Occupation counts describe the map, and do not measure the number of reviewed assessments.
+The 94 exercises use synthetic scenarios. They include worked examples for practice. The occupation count describes the map. The exercises are public practice material.
 
 ## Run locally
 
