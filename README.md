@@ -4,6 +4,10 @@
 
 A buyer needs 280 labels by day five. Two orders cost $2,101 each. One gets 284 labels there on time. The other orders 318, but only 246 will arrive by the deadline. Can you spot the difference in the [supplier quotes](src/quotes.csv) and [orders](src/orders.csv)?
 
+[Download the offline website](https://github.com/AgentExams/agentexams.org/releases/latest/download/AgentExams-Site.zip) · [Release notes](https://github.com/AgentExams/agentexams.org/releases/latest)
+
+Extract the ZIP, keep the files together and open `index.html` in your browser.
+
 ## Explore the collection
 
 - **22 interactive workshops** cover tasks such as comparing bids, scheduling rooms and reconciling records.
